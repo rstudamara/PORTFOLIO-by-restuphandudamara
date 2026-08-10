@@ -1,0 +1,3 @@
+<section>
+    Footer Section
+</section>
