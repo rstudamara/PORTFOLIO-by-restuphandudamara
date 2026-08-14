@@ -11,5 +11,5 @@
     @include('sections.testimonials')
     @include('sections.challenge-projects')
     @include('sections.contact-cta')
-    @include('sections.footer')
+
 @endsection
