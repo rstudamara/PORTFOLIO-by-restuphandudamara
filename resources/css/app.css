@@ -2,8 +2,29 @@
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+
+/* Smooth Scrolling */
+html {
+    scroll-behavior: smooth;
+}
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: 'Geist', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Custom Animation Utility dengan durasi 1.2 detik (Lebih Halus & Smooth) */
+@utility animate-navbar-entrance {
+    animation: navbarEntrance 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes navbarEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(-24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }

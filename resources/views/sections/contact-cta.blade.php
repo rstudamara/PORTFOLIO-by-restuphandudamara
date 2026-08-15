@@ -1,5 +1,5 @@
 {{-- resources/views/sections/contact-cta.blade.php --}}
-<section class="w-full bg-[#141414] rounded-t-[40px] sm:rounded-t-[60px] lg:rounded-t-[74px] text-white flex flex-col items-center justify-between min-h-[480px] lg:min-h-[548px] px-6 sm:px-12 lg:px-[140px] pt-16 lg:pt-20">
+<section id="contact" class="w-full bg-[#141414] rounded-t-[40px] sm:rounded-t-[60px] lg:rounded-t-[74px] text-white flex flex-col items-center justify-between min-h-[480px] lg:min-h-[548px] px-6 sm:px-12 lg:px-[140px] pt-16 lg:pt-20 scroll-mt-20">
     <!-- Contact Section Content -->
     <div class="w-full my-auto flex flex-col items-center justify-center gap-[42px] py-10">
         <!-- Title -->

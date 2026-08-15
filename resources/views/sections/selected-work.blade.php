@@ -1,5 +1,5 @@
-<!-- resources/views/components/selected-work.blade.php -->
-<section class="w-full max-w-[1161px] mx-auto px-4 py-12 font-sans">
+{{-- resources/views/sections/selected-work.blade.php --}}
+<section id="selected-work" class="w-full max-w-[1161px] mx-auto px-4 py-12 font-sans scroll-mt-20">
     
     <!-- Section Title -->
     <h2 class="text-black text-3xl md:text-[32px] font-medium leading-none tracking-tight mb-8">
@@ -10,7 +10,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         
         <!-- Left Large Card: NARA -->
-        <a href="{{ route('projects.nara') }}" 
+        <a href="{{ Route::has('projects.nara') ? route('projects.nara') : '#' }}" 
            class="group relative w-full h-[500px] lg:h-[774px] overflow-hidden rounded-xl block transform transition-transform duration-500 hover:-translate-y-1 hover:shadow-2xl">
             <!-- Background Image -->
             <img 
@@ -33,11 +33,11 @@
         <div class="flex flex-col gap-6 h-full">
             
             <!-- Right Top Card: ECOVEST -->
-            <a href="{{ route('projects.ecovest') }}" 
+            <a href="{{ Route::has('projects.ecovest') ? route('projects.ecovest') : '#' }}" 
                class="group relative w-full h-[240px] lg:h-[375px] overflow-hidden rounded-xl block transform transition-transform duration-500 hover:-translate-y-1 hover:shadow-2xl">
                 <!-- Background Image -->
                 <img 
-                    src="assets/images/projects/ecovest.jpg" 
+                    src="{{ asset('assets/images/projects/ecovest.jpg') }}" 
                     alt="ECOVEST Project" 
                     class="w-full h-full object-cover rounded-xl transition-transform duration-700 ease-out group-hover:scale-110"
                 />
@@ -53,11 +53,11 @@
             </a>
 
             <!-- Right Bottom Card: MySkill -->
-            <a href="{{ route('projects.myskill') }}" 
+            <a href="{{ Route::has('projects.myskill') ? route('projects.myskill') : '#' }}" 
                class="group relative w-full h-[240px] lg:h-[375px] overflow-hidden rounded-xl block transform transition-transform duration-500 hover:-translate-y-1 hover:shadow-2xl">
                 <!-- Background Image -->
                 <img 
-                    src="assets/images/projects/myskill.png" 
+                    src="{{ asset('assets/images/projects/myskill.png') }}" 
                     alt="MySkill Project" 
                     class="w-full h-full object-cover rounded-xl transition-transform duration-700 ease-out group-hover:scale-110"
                 />
