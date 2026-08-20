@@ -1,5 +1,5 @@
 {{-- resources/views/sections/navbar.blade.php --}}
-{{-- Wrapper spacer biar hero gak ketutup --}}
+{{-- Header spacer --}}
 <div class="h-16 w-full">
     <header x-data="navbarScroll()" 
             x-init="initScroll()"
@@ -10,28 +10,26 @@
                 'shadow-none border-b-0': !scrolled
             }"
             id="main-navbar"
-            class="w-full bg-white fixed top-0 left-0 z-50 border-none outline-none transition-transform duration-300 ease-out animate-navbar-entrance">
+            class="w-full bg-white fixed top-0 left-0 z-50 border-none outline-none transition-transform duration-300 ease-out navbar-entrance">
         <div class="max-w-[1440px] mx-auto h-16 px-6 sm:px-12 lg:px-[140px] flex justify-between items-center">
             
-            <!-- Brand / Logo -->
+            <!-- Logo -->
             <div class="flex-1 flex justify-start">
                 <a href="{{ route('home') }}" class="text-[#141414] text-xl font-bold font-['Geist'] tracking-tight">
                     Raxiem
                 </a>
             </div>
 
-            <!-- Menu Desktop -->
+            <!-- Nav Desktop -->
             <nav class="hidden lg:flex items-center justify-center">
                 <ul class="flex items-center space-x-8 lg:space-x-12">
                     <li>
-                        {{-- Active jika di halaman About --}}
                         <a href="{{ route('about') }}" 
                            class="text-sm font-medium font-sans transition-colors duration-200 {{ request()->routeIs('about') ? 'text-[#141414]' : 'text-[#737373] hover:text-[#141414]' }}">
                             About
                         </a>
                     </li>
                     <li>
-                        {{-- Active jika scroll sampai di section Selected Work --}}
                         <a href="{{ request()->is('/') ? '#selected-work' : route('home') . '#selected-work' }}" 
                            :class="activeSection === 'selected-work' ? 'text-[#141414]' : 'text-[#737373] hover:text-[#141414]'"
                            class="text-sm font-medium font-sans transition-colors duration-200">
@@ -39,7 +37,6 @@
                         </a>
                     </li>
                     <li>
-                        {{-- Active jika scroll sampai di section Contact --}}
                         <a href="{{ request()->is('/') ? '#contact' : route('home') . '#contact' }}" 
                            :class="activeSection === 'contact' ? 'text-[#141414]' : 'text-[#737373] hover:text-[#141414]'"
                            class="text-sm font-medium font-sans transition-colors duration-200">
@@ -49,7 +46,7 @@
                 </ul>
             </nav>
 
-            <!-- Tombol CV Desktop -->
+            <!-- CTA Desktop -->
             <div class="hidden lg:flex flex-1 justify-end items-center">
                 <a href="{{ asset('assets/pdf/resume.pdf') }}" 
                    target="_blank"
@@ -59,18 +56,16 @@
                 </a>
             </div>
 
-            <!-- Toggle Mobile & Tablet -->
+            <!-- Toggle Mobile -->
             <div class="flex items-center lg:hidden">
                 <button @click="open = !open" 
                         id="mobile-menu-btn"
                         type="button" 
                         aria-label="Toggle navigation" 
                         class="text-[#141414] focus:outline-none p-2 rounded-md hover:bg-gray-100 transition-colors">
-                    <!-- Hamburger -->
                     <svg x-show="!open" id="icon-hamburger" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
                     </svg>
-                    <!-- Close -->
                     <svg x-show="open" x-cloak id="icon-close" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
                     </svg>
@@ -79,7 +74,7 @@
 
         </div>
 
-        <!-- Dropdown Mobile & Tablet -->
+        <!-- Mobile Menu -->
         <div x-show="open" 
              x-cloak
              id="mobile-dropdown"
@@ -119,7 +114,6 @@
                 </ul>
             </nav>
 
-            <!-- Tombol CV Mobile -->
             <a href="{{ asset('assets/pdf/resume.pdf') }}" 
                target="_blank"
                rel="noopener noreferrer"
@@ -131,7 +125,34 @@
     </header>
 </div>
 
-{{-- Logic Hide/Show & Intersection Observer Active Link --}}
+{{-- Navbar Page Load Animation --}}
+<style>
+    @keyframes navbarSlideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-100%);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .navbar-entrance {
+        animation: navbarSlideDown 1600ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        will-change: transform, opacity;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .navbar-entrance {
+            animation: none !important;
+            opacity: 1 !important;
+            transform: none !important;
+        }
+    }
+</style>
+
+{{-- Navbar Scroll & Observer --}}
 <script>
     function navbarScroll() {
         return {
@@ -141,14 +162,12 @@
             lastScrollTop: 0,
             activeSection: '',
             initScroll() {
-                // Deteksi scroll buat hide/show & shadow
                 window.addEventListener('scroll', () => {
                     const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
 
                     this.scrolled = scrollTop > 10;
 
-                    if (this.open) return;
-                    if (scrollTop < 0) return;
+                    if (this.open || scrollTop < 0) return;
 
                     if (scrollTop > this.lastScrollTop && scrollTop > 80) {
                         this.hidden = true;
@@ -159,7 +178,6 @@
                     this.lastScrollTop = scrollTop;
                 });
 
-                // Deteksi section aktif pas scroll di homepage
                 if (window.location.pathname === '/' || window.location.pathname === '') {
                     const observerOptions = {
                         root: null,
@@ -175,7 +193,6 @@
                         });
                     }, observerOptions);
 
-                    // Track section Selected Work & Contact
                     const workSec = document.getElementById('selected-work');
                     const contactSec = document.getElementById('contact');
 
