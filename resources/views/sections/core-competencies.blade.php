@@ -3,32 +3,32 @@
         [
             'title' => 'UI Design',
             'description' => 'Designing clean, modern interfaces that are intuitive to use.',
-            'icon' => asset('assets/images/core-competencies/ui-design.png'),
+            'icon' => asset('assets/images/skill/skill-icon-1.png'),
         ],
         [
             'title' => 'UX Research',
             'description' => 'Conducting lightweight research to understand user needs and uncover real problems.',
-            'icon' => asset('assets/images/core-competencies/ux-research.png'),
+            'icon' => asset('assets/images/skill/skill-icon-2.png'),
         ],
         [
             'title' => 'Wireframing',
             'description' => 'Structuring page flow and layout before moving into visual design.',
-            'icon' => asset('assets/images/core-competencies/wireframing.png'),
+            'icon' => asset('assets/images/skill/skill-icon-3.png'),
         ],
         [
             'title' => 'Prototyping',
             'description' => 'Building interactive prototypes to validate ideas and user flow.',
-            'icon' => asset('assets/images/core-competencies/prototyping.png'),
+            'icon' => asset('assets/images/skill/skill-icon-4.png'),
         ],
         [
             'title' => 'Design System',
             'description' => 'Building consistent, scalable component systems.',
-            'icon' => asset('assets/images/core-competencies/design-system.png'),
+            'icon' => asset('assets/images/skill/skill-icon-5.png'),
         ],
         [
             'title' => "Responsive Design",
             'description' => "Adapting designs seamlessly across desktop, tablet, and mobile.",
-            'icon' => asset('assets/images/core-competencies/responsive-design.png'),
+            'icon' => asset('assets/images/skill/skill-icon-6.png'),
         ]
     ];
 @endphp
