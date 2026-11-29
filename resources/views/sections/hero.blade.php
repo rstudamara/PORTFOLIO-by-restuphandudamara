@@ -1,20 +1,20 @@
 @php
     $hero = [
-        'greeting' => 'Hello, I’m',
+        'greeting' => __('site.hero.greeting'),
         'name' => 'Restu Damara',
-        'role' => 'UI/UX Designer',
-        'image' => asset('assets/images/profile/restu-profile.png'),
+        'role' => __('site.hero.role'),
+        'image' => asset('assets/images/profile/restu-profile.webp'),
     ];
 
     $socials = [
-        ['label' => 'LinkedIn', 'url' => 'https://linkedin.com/in/restudamara'],
-        ['label' => 'Instagram', 'url' => 'https://instagram.com/restudamara'],
-        ['label' => 'GitHub', 'url' => 'https://github.com/restudamara'],
+        ['label' => 'LinkedIn', 'url' => 'https://www.linkedin.com/in/restuphandudamara'],
+        ['label' => 'Instagram', 'url' => 'https://www.instagram.com/resstpd'],
+        ['label' => 'Behance', 'url' => route('behance')],
     ];
 @endphp
 
 <section id="hero" class="relative w-full pt-8 lg:pt-12 pb-0 bg-white text-slate-900 overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+    <div class="container-page relative">
         
         <!-- Hero Content Grid -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-4 items-start">
@@ -29,8 +29,10 @@
             <!-- Center Column / Portrait -->
             <div class="lg:col-span-6 flex justify-center items-end order-1 lg:order-2 relative hero-anim-portrait">
                 <div class="relative w-full max-w-[520px] sm:max-w-[560px] h-[500px] sm:h-[680px] lg:h-[820px]">
-                    <img src="{{ $hero['image'] }}" 
-                         alt="{{ $hero['name'] }}" 
+                    <img src="{{ $hero['image'] }}"
+                         alt="{{ $hero['name'] }}"
+                         width="747" height="1024"
+                         fetchpriority="high"
                          class="w-full h-full object-contain object-bottom block">
 
                     <!-- Bottom Gradient Overlay -->
@@ -40,10 +42,10 @@
 
             <!-- Right Column / Tagline -->
             <div class="lg:col-span-3 flex flex-col items-center text-center lg:items-start lg:text-left order-3 lg:pt-100 hero-anim-right">
-                <p class="text-[15px] leading-relaxed tracking-[0.15px] text-justify max-w-[200px] lg:max-w-[220px]">
-                    <span class="font-medium text-black">Designing </span>
-                    <span class="font-normal text-[#B6B6B6]">Interfaces that turn ideas into products </span>
-                    <span class="font-medium text-black">people love</span>
+                <p class="text-[15px] leading-relaxed tracking-[0.15px] max-w-[260px] lg:max-w-[220px]">
+                    <span class="font-medium text-black">{{ __('site.hero.tagline_start') }} </span>
+                    <span class="font-normal text-[#737373]">{{ __('site.hero.tagline_middle') }} </span>
+                    <span class="font-medium text-black">{{ __('site.hero.tagline_end') }}</span>
                 </p>
             </div>
 
@@ -53,16 +55,17 @@
 
     <!-- Info Bar -->
     <div class="w-full py-5 bg-transparent text-slate-900 text-sm font-medium relative z-10 hero-anim-infobar">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="container-page">
             <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">  
                 <!-- Work Status -->
                 <div class="flex items-center gap-2">
-                    <span>Available For Work</span>
+                    <span class="w-2 h-2 rounded-full bg-emerald-500" aria-hidden="true"></span>
+                    <span>{{ __('site.hero.status') }}</span>
                 </div>
 
                 <!-- Scroll Indicator -->
                 <a href="#about" class="flex items-center gap-1.5 text-slate-700 hover:text-black transition-colors">
-                    <span>Scroll To View More</span>
+                    <span>{{ __('site.hero.scroll') }}</span>
                     <svg class="w-4 h-4 hero-arrow-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
                     </svg>
@@ -71,7 +74,7 @@
                 <!-- Social Links -->
                 <div class="flex items-center gap-4 text-slate-700">
                     @foreach ($socials as $social)
-                        <a href="{{ $social['url'] }}" target="_blank" class="hover:text-black transition-colors">
+                        <a href="{{ $social['url'] }}" target="_blank" rel="noopener noreferrer" class="hover:text-black transition-colors">
                             {{ $social['label'] }}
                         </a>
                     @endforeach

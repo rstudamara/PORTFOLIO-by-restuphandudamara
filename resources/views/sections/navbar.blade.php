@@ -1,4 +1,8 @@
 {{-- resources/views/sections/navbar.blade.php --}}
+@php
+    $cvUrl = asset(__('site.nav.cv_file'));
+    $locales = ['en' => 'EN', 'id' => 'ID'];
+@endphp
 {{-- Header spacer --}}
 <div class="h-16 w-full">
     <header x-data="navbarScroll()" 
@@ -11,12 +15,12 @@
             }"
             id="main-navbar"
             class="w-full bg-white fixed top-0 left-0 z-50 border-none outline-none transition-transform duration-300 ease-out navbar-entrance">
-        <div class="max-w-[1440px] mx-auto h-16 px-6 sm:px-12 lg:px-[140px] flex justify-between items-center">
+        <div class="container-page h-16 flex justify-between items-center">
             
             <!-- Logo -->
             <div class="flex-1 flex justify-start">
-                <a href="{{ route('home') }}" class="text-[#141414] text-xl font-bold font-['Geist'] tracking-tight">
-                    Raxiem
+                <a href="{{ route('home') }}" class="inline-flex items-center">
+                    <img src="{{ asset('assets/images/logo/raxiem-lockup.svg') }}" alt="Raxiem" width="96" height="24" class="h-6 w-auto">
                 </a>
             </div>
 
@@ -24,45 +28,59 @@
             <nav class="hidden lg:flex items-center justify-center">
                 <ul class="flex items-center space-x-8 lg:space-x-12">
                     <li>
-                        <a href="{{ route('about') }}" 
-                           class="text-sm font-medium font-sans transition-colors duration-200 {{ request()->routeIs('about') ? 'text-[#141414]' : 'text-[#737373] hover:text-[#141414]' }}">
-                            About
+                        <a href="{{ route('home') }}#about"
+                           :class="activeSection === 'about' ? 'text-[#141414]' : 'text-[#737373] hover:text-[#141414]'"
+                           class="text-sm font-medium font-sans transition-colors duration-200">
+                            {{ __('site.nav.about') }}
                         </a>
                     </li>
                     <li>
-                        <a href="{{ request()->is('/') ? '#selected-work' : route('home') . '#selected-work' }}" 
+                        <a href="{{ route('home') }}#selected-work" 
                            :class="activeSection === 'selected-work' ? 'text-[#141414]' : 'text-[#737373] hover:text-[#141414]'"
                            class="text-sm font-medium font-sans transition-colors duration-200">
-                            Work
+                            {{ __('site.nav.work') }}
                         </a>
                     </li>
                     <li>
-                        <a href="{{ request()->is('/') ? '#contact' : route('home') . '#contact' }}" 
+                        <a href="{{ route('home') }}#contact" 
                            :class="activeSection === 'contact' ? 'text-[#141414]' : 'text-[#737373] hover:text-[#141414]'"
                            class="text-sm font-medium font-sans transition-colors duration-200">
-                            Contact
+                            {{ __('site.nav.contact') }}
                         </a>
                     </li>
                 </ul>
             </nav>
 
-            <!-- CTA Desktop -->
-            <div class="hidden lg:flex flex-1 justify-end items-center">
-                <a href="{{ asset('assets/pdf/resume.pdf') }}" 
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="px-5 py-[10px] bg-[#141414] text-white text-sm font-medium font-sans rounded-[8px] hover:bg-[#2a2a2a] hover:shadow-md transition-all duration-300 inline-flex justify-center items-center">
-                    Download CV
-                </a>
-            </div>
+            <!-- Kanan: bahasa (semua ukuran) + CV (desktop) + menu (HP) -->
+            <div class="flex flex-1 justify-end items-center gap-3 sm:gap-5">
+                <div class="flex items-center gap-1 text-sm font-medium" role="group" aria-label="{{ __('site.nav.language') }}">
+                    @foreach ($locales as $code => $label)
+                        @unless ($loop->first)
+                            <span class="text-[#B6B6B6]" aria-hidden="true">|</span>
+                        @endunless
+                        <a href="{{ route('lang', $code) }}"
+                           hreflang="{{ $code }}"
+                           @if (app()->isLocale($code)) aria-current="true" @endif
+                           class="px-1.5 py-2 transition-colors {{ app()->isLocale($code) ? 'text-[#141414]' : 'text-[#737373] hover:text-[#141414]' }}">
+                            {{ $label }}
+                        </a>
+                    @endforeach
+                </div>
 
-            <!-- Toggle Mobile -->
-            <div class="flex items-center lg:hidden">
-                <button @click="open = !open" 
+                    <a href="{{ $cvUrl }}"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="hidden lg:inline-flex px-5 py-[10px] bg-[#141414] text-white text-sm font-medium rounded-[8px] hover:bg-[#2a2a2a] hover:shadow-md transition-all duration-300 justify-center items-center">
+                        {{ __('site.nav.cv') }}
+                    </a>
+
+                <button @click="open = !open"
                         id="mobile-menu-btn"
-                        type="button" 
-                        aria-label="Toggle navigation" 
-                        class="text-[#141414] focus:outline-none p-2 rounded-md hover:bg-gray-100 transition-colors">
+                        type="button"
+                        :aria-expanded="open.toString()"
+                        aria-controls="mobile-dropdown"
+                        aria-label="{{ __('site.nav.menu') }}"
+                        class="lg:hidden text-[#141414] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#141414] p-2 rounded-md hover:bg-gray-100 transition-colors">
                     <svg x-show="!open" id="icon-hamburger" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
                     </svg>
@@ -85,42 +103,43 @@
              x-transition:leave-start="opacity-100 translate-y-0"
              x-transition:leave-end="opacity-0 -translate-y-3"
              @click.away="open = false" 
-             class="lg:hidden absolute top-16 left-0 w-full bg-white shadow-xl border-b border-gray-100 px-6 py-6 flex flex-col gap-5 z-50">
+             class="lg:hidden absolute top-16 left-0 w-full bg-white shadow-xl px-6 py-6 flex flex-col gap-5 z-50">
             <nav>
                 <ul class="flex flex-col space-y-4">
                     <li>
-                        <a href="{{ route('about') }}" 
-                           @click="open = false" 
-                           class="mobile-nav-link block text-base font-medium font-sans transition-colors {{ request()->routeIs('about') ? 'text-[#141414]' : 'text-[#737373] hover:text-[#141414]' }}">
-                            About
+                        <a href="{{ route('home') }}#about"
+                           @click="open = false"
+                           :class="activeSection === 'about' ? 'text-[#141414]' : 'text-[#737373] hover:text-[#141414]'"
+                           class="mobile-nav-link block text-base font-medium font-sans transition-colors">
+                            {{ __('site.nav.about') }}
                         </a>
                     </li>
                     <li>
-                        <a href="{{ request()->is('/') ? '#selected-work' : route('home') . '#selected-work' }}" 
+                        <a href="{{ route('home') }}#selected-work" 
                            @click="open = false" 
                            :class="activeSection === 'selected-work' ? 'text-[#141414]' : 'text-[#737373] hover:text-[#141414]'"
                            class="mobile-nav-link block text-base font-medium font-sans transition-colors">
-                            Work
+                            {{ __('site.nav.work') }}
                         </a>
                     </li>
                     <li>
-                        <a href="{{ request()->is('/') ? '#contact' : route('home') . '#contact' }}" 
+                        <a href="{{ route('home') }}#contact" 
                            @click="open = false" 
                            :class="activeSection === 'contact' ? 'text-[#141414]' : 'text-[#737373] hover:text-[#141414]'"
                            class="mobile-nav-link block text-base font-medium font-sans transition-colors">
-                            Contact
+                            {{ __('site.nav.contact') }}
                         </a>
                     </li>
                 </ul>
             </nav>
 
-            <a href="{{ asset('assets/pdf/resume.pdf') }}" 
-               target="_blank"
-               rel="noopener noreferrer"
-               @click="open = false"
-               class="w-full px-5 py-2.5 bg-[#141414] text-white text-sm font-medium font-sans rounded-[8px] text-center transition-opacity hover:opacity-90">
-                Download CV
-            </a>
+                <a href="{{ $cvUrl }}"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   @click="open = false"
+                   class="w-full px-5 py-2.5 bg-[#141414] text-white text-sm font-medium rounded-[8px] text-center transition-opacity hover:opacity-90">
+                    {{ __('site.nav.cv') }}
+                </a>
         </div>
     </header>
 </div>
@@ -178,27 +197,18 @@
                     this.lastScrollTop = scrollTop;
                 });
 
-                if (window.location.pathname === '/' || window.location.pathname === '') {
-                    const observerOptions = {
-                        root: null,
-                        rootMargin: '-20% 0px -40% 0px',
-                        threshold: 0.2
-                    };
+                // highlight whatever section crosses the middle of the screen, nothing otherwise
+                const ids = ['about', 'selected-work', 'contact'];
+                const onLine = new Set();
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => entry.isIntersecting ? onLine.add(entry.target.id) : onLine.delete(entry.target.id));
+                    this.activeSection = ids.find(id => onLine.has(id)) ?? '';
+                }, { rootMargin: '-45% 0px -55% 0px', threshold: 0 });
 
-                    const observer = new IntersectionObserver((entries) => {
-                        entries.forEach(entry => {
-                            if (entry.isIntersecting) {
-                                this.activeSection = entry.target.id;
-                            }
-                        });
-                    }, observerOptions);
-
-                    const workSec = document.getElementById('selected-work');
-                    const contactSec = document.getElementById('contact');
-
-                    if (workSec) observer.observe(workSec);
-                    if (contactSec) observer.observe(contactSec);
-                }
+                ids.forEach(id => {
+                    const sec = document.getElementById(id);
+                    if (sec) observer.observe(sec);
+                });
             }
         }
     }

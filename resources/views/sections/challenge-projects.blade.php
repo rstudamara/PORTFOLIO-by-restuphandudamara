@@ -24,7 +24,7 @@
     ];
 @endphp
 
-<section class="w-full max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14 flex flex-col items-center gap-[42px]">
+<section class="container-page py-10 md:py-14 flex flex-col items-center gap-[42px]">
     <!-- Title -->
     <h2 class="w-full text-center text-black text-2xl sm:text-3xl lg:text-[32px] font-medium font-sans leading-tight">
         Challenge & Academic Projects

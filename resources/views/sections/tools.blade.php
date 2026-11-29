@@ -2,56 +2,56 @@
     $tools = [
         [
             'name' => 'ChatGPT',
-            'desktop_pos' => 'left-[23%] top-[18%]',
+            'desktop_pos' => 'left-[25.5%] top-[18%]',
             'img_gray' => asset('assets/images/logo/logo-1.png'),
             'img_color' => asset('assets/images/logo/logo-1-(1).png'),
             'class' => 'w-[42px] h-[42px]',
         ],
         [
             'name' => 'Figma',
-            'desktop_pos' => 'left-[41%] top-[30%]',
+            'desktop_pos' => 'left-[43.5%] top-[30%]',
             'img_gray' => asset('assets/images/logo/logo-2.png'),
             'img_color' => asset('assets/images/logo/logo-2-(1).png'),
             'class' => 'w-[44px] h-[66px]',
         ],
         [
             'name' => 'Photoshop',
-            'desktop_pos' => 'left-[67%] top-[18%]',
+            'desktop_pos' => 'left-[69.5%] top-[18%]',
             'img_gray' => asset('assets/images/logo/logo-3.png'),
             'img_color' => asset('assets/images/logo/logo-3-(1).png'),
             'class' => 'w-9 h-9',
         ],
         [
             'name' => 'Claude',
-            'desktop_pos' => 'left-[83%] top-[48%]',
+            'desktop_pos' => 'left-[85.5%] top-[48%]',
             'img_gray' => asset('assets/images/logo/logo-4.png'),
             'img_color' => asset('assets/images/logo/logo-4-(1).png'),
             'class' => 'w-10 h-10',
         ],
         [
             'name' => 'Notion',
-            'desktop_pos' => 'left-[50%] top-[62%]',
+            'desktop_pos' => 'left-[52.5%] top-[62%]',
             'img_gray' => asset('assets/images/logo/logo-5.png'),
             'img_color' => asset('assets/images/logo/logo-5-(1).png'),
             'class' => 'w-[42px] h-[44px]',
         ],
         [
             'name' => 'Canva',
-            'desktop_pos' => 'left-[12%] top-[50%]',
+            'desktop_pos' => 'left-[14.5%] top-[50%]',
             'img_gray' => asset('assets/images/logo/logo-6.png'),
             'img_color' => asset('assets/images/logo/logo-6-(1).png'),
             'class' => 'h-6 w-auto',
         ],
         [
             'name' => 'Illustrator',
-            'desktop_pos' => 'left-[24%] top-[82%]',
+            'desktop_pos' => 'left-[26.5%] top-[82%]',
             'img_gray' => asset('assets/images/logo/logo-7.png'),
             'img_color' => asset('assets/images/logo/logo-7-(1).png'),
             'class' => 'w-8 h-8',
         ],
         [
             'name' => 'Gemini',
-            'desktop_pos' => 'left-[67%] top-[82%]',
+            'desktop_pos' => 'left-[69.5%] top-[82%]',
             'img_gray' => asset('assets/images/logo/logo-8.png'),
             'img_color' => asset('assets/images/logo/logo-8-(1).png'),
             'class' => 'w-11 h-11',
@@ -60,11 +60,11 @@
 @endphp
 
 <section id="tools" class="w-full py-16 md:py-24 bg-white overflow-hidden">
-    <div class="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-12 md:gap-16">
+    <div class="container-page flex flex-col gap-12 md:gap-16">
 
         <!-- Title -->
-        <h2 class="text-2xl md:text-[32px] font-medium text-black text-center font-sans tracking-tight tool-reveal-title">
-            Tools I Work With
+        <h2 class="text-2xl sm:text-3xl md:text-[32px] font-medium text-black text-center tracking-tight" data-reveal>
+            {{ __('site.tools.title') }}
         </h2>
 
         <!-- Desktop Canvas Layout (≥ md) -->
@@ -88,18 +88,16 @@
                             src="{{ $tool['img_gray'] }}" 
                             alt="{{ $tool['name'] }}"
                             class="{{ $tool['class'] }} object-contain tool-img-gray transition-opacity duration-700"
-                            loading="eager"
-                            fetchpriority="high"
-                            decoding="sync"
+                            loading="lazy"
+                            decoding="async"
                         />
                         <!-- Color Image (Active state) -->
                         <img 
                             src="{{ $tool['img_color'] }}" 
-                            alt="{{ $tool['name'] }} Active"
+                            alt="" aria-hidden="true"
                             class="{{ $tool['class'] }} object-contain absolute inset-0 tool-img-color opacity-0 transition-opacity duration-700"
-                            loading="eager"
-                            fetchpriority="high"
-                            decoding="sync"
+                            loading="lazy"
+                            decoding="async"
                         />
                     </div>
                 </div>
@@ -107,7 +105,7 @@
         </div>
 
         <!-- Mobile Layout (< md) -->
-        <div class="grid md:hidden grid-cols-2 sm:grid-cols-4 gap-8 items-center justify-items-center">
+        <div class="grid md:hidden grid-cols-4 gap-6 items-center justify-items-center" data-reveal>
             @foreach ($tools as $tool)
                 <div class="flex items-center justify-center p-2">
                     <img 
@@ -124,29 +122,16 @@
 
 {{-- Motion --}}
 <style>
-    /* Title Entrance */
-    .tool-reveal-title {
-        opacity: 0;
-        transform: translateY(22px);
-        transition: opacity 650ms cubic-bezier(0.16, 1, 0.3, 1), 
-                    transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
-        will-change: opacity, transform;
-    }
 
     /* Tool Items Entrance */
     .tool-reveal-item {
         opacity: 0;
         transform: translate(-50%, calc(-50% + 20px)) scale(0.92);
-        transition: opacity 600ms cubic-bezier(0.16, 1, 0.3, 1) var(--tool-delay, 0ms), 
-                    transform 600ms cubic-bezier(0.16, 1, 0.3, 1) var(--tool-delay, 0ms);
+        transition: opacity 800ms cubic-bezier(0.16, 1, 0.3, 1) var(--tool-delay, 0ms), 
+                    transform 800ms cubic-bezier(0.16, 1, 0.3, 1) var(--tool-delay, 0ms);
         will-change: opacity, transform;
     }
 
-    /* Active State Reveal */
-    .tool-reveal-title.is-visible {
-        opacity: 1;
-        transform: translateY(0);
-    }
 
     .tool-reveal-item.is-visible {
         opacity: 1;
@@ -169,7 +154,6 @@
 
     /* Reduced Motion */
     @media (prefers-reduced-motion: reduce) {
-        .tool-reveal-title,
         .tool-reveal-item {
             opacity: 1 !important;
             transform: translate(-50%, -50%) scale(1) !important;
@@ -185,25 +169,11 @@
 {{-- Observer & Ambient Loop --}}
 <script>
     document.addEventListener('DOMContentLoaded', () => {
-        const titleEl = document.querySelector('#tools .tool-reveal-title');
         const toolItems = document.querySelectorAll('#tools .tool-item');
 
         let ambientInterval = null;
         let isHovered = false;
 
-        // Title Observer
-        if (titleEl) {
-            const titleObserver = new IntersectionObserver((entries, obs) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('is-visible');
-                        obs.unobserve(entry.target);
-                    }
-                });
-            }, { rootMargin: '0px 0px -10% 0px', threshold: 0.1 });
-
-            titleObserver.observe(titleEl);
-        }
 
         // Entrance Sequence & Trigger Ambient
         if (toolItems.length > 0) {
@@ -214,7 +184,7 @@
                         obs.unobserve(entry.target);
 
                         // Sequence Timing: (8 items * 110ms) + 600ms duration = 1480ms + 400ms pause
-                        const totalEntranceTime = (toolItems.length * 110) + 600 + 400;
+                        const totalEntranceTime = (toolItems.length * 110) + 800 + 400;
                         setTimeout(() => {
                             startAmbientAnimation();
                         }, totalEntranceTime);
