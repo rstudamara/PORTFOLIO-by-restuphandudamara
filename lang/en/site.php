@@ -51,7 +51,7 @@ return [
                 'short' => 'Waste-sorting reward platform',
                 'summary' => 'Waste-sorting reward platform | Team Lead & UI/UX Designer',
                 'meta' => '2025',
-                'award' => '2nd Place | Technoversary Web Design Competition 2025',
+                'award' => '2nd Place | Techno Versary Web Design Competition 2025',
                 'award_short' => '2nd Place',
             ],
             'myskill' => [
@@ -63,7 +63,7 @@ return [
             'jejak' => [
                 'short' => 'Eco-friendly travel website',
                 'summary' => 'Eco-friendly travel destination website | Designed and built with help from Claude',
-                'meta' => 'TECHNOVERSARY Vol. II | 2026',
+                'meta' => 'Techno Versary Vol. II | 2026',
             ],
             'nursima' => [
                 'short' => 'POS & inventory system',
@@ -171,7 +171,7 @@ return [
                 'headline' => 'Leading a small team from concept to a winning entry in one month',
                 'sections' => [
                     ['title' => 'Context', 'body' => [
-                        'ECOVEST is a concept for a digital platform that encourages people to sort their waste at home. Every sorted item earns points that can be cashed out directly to a bank account. We built it for the Technoversary Web Design Competition 2025.',
+                        'ECOVEST is a concept for a digital platform that encourages people to sort their waste at home. Every sorted item earns points that can be cashed out directly to a bank account. We built it for the Techno Versary Web Design Competition 2025.',
                         'The challenge: environmental issues often feel heavy, so we had to make the topic feel light and relevant for everyday users, not only for people who already care about the environment.',
                     ]],
                     ['title' => 'My role as Team Lead', 'body' => [
@@ -184,7 +184,7 @@ return [
                         'Finished the final design in Figma.',
                     ]],
                     ['title' => 'Result', 'body' => [
-                        'ECOVEST won 2nd place at the Technoversary Web Design Competition 2025. This project taught me about leadership, cross-role collaboration, making design decisions, and finishing a project in a short time.',
+                        'ECOVEST won 2nd place at the Techno Versary Web Design Competition 2025. This project taught me about leadership, cross-role collaboration, making design decisions, and finishing a project in a short time.',
                     ]],
                 ],
             ],
@@ -220,11 +220,41 @@ return [
         ],
         'jejak' => [
             'role' => 'UI/UX Design & Development',
-            'timeline' => '2026',
-            'tools' => 'React, Vite | with help from Claude',
-            'highlights' => [
-                'Design system: Poppins, white, black, and green',
-                'Built with React and Vite, code partly written with help from Claude',
+            'timeline' => 'Oct 2026',
+            'team' => 'Solo (the registered competition team had 2 members)',
+            'tools' => 'Figma, React + Vite | with help from Claude',
+            'case' => [
+                'headline' => 'A nature destination website that invites responsible travel',
+                'sections' => [
+                    ['title' => 'Context', 'body' => [
+                        'The competition theme was the environment, with a travel and destination website concept. We made JEJAK, a website for Indonesia\'s natural destinations that doesn\'t just introduce places to visit, but also invites visitors to protect nature and respect local communities.',
+                        'Its core values: Discover Nature · Preserve Stories · Travel Responsibly.',
+                    ]],
+                    ['title' => 'What I did', 'steps' => [
+                        ['lead' => 'Visual direction', 'text' => 'Set the positioning as "Luxury Nature Editorial": calm, spacious, with nature photography at the center.'],
+                        ['lead' => 'Design system in Figma', 'text' => 'Design System, Style Guide, and Wireframe pages in one file. The color, typography, and spacing tokens were then used directly in code as CSS variables.'],
+                        ['lead' => 'Structure and pages', 'text' => 'Home, About, destination list and detail (6 destinations), journal, gallery, contact, photo credits, and a 404 page.'],
+                        ['lead' => 'Build', 'text' => 'React + Vite with no UI library or paid template. Every component was built from scratch, with help from Claude.'],
+                    ]],
+                    ['title' => 'Design decisions', 'points' => [
+                        ['lead' => 'Changing fonts and palette midway', 'text' => 'I started with Kaisei Tokumin + Plus Jakarta Sans and a warm palette (ivory, terracotta). Then I switched to Poppins only and a palette of white, black, and one forest green (#2F5D46), so it felt cleaner and instantly nature-themed.'],
+                        ['lead' => 'Only 2 to 3 colors', 'text' => 'White and black are a must, and green is the only accent. The nature photos bring the color.'],
+                        ['lead' => 'Numbers need sources', 'text' => 'Environmental data on the site (marine conservation areas, tourism villages, coral reef condition) comes from official sources and is cited. No made-up statistics.'],
+                        ['lead' => 'Usable by everyone', 'text' => 'Two languages (EN and ID), WCAG AA contrast, a skip link, focus states, alt text in both languages, and reduced motion support.'],
+                        ['lead' => 'Licensed photos', 'text' => 'All photos come from Unsplash and Wikimedia Commons, with a credits page for those that require attribution.'],
+                    ]],
+                    ['title' => 'Standout features', 'list' => [
+                        'A slowly rotating 3D story carousel that can be dragged and pauses when touched.',
+                        'A responsible visiting guide for every destination.',
+                        'A contact form that actually sends email.',
+                    ]],
+                    ['title' => 'Result', 'body' => [
+                        'The website is live and works on desktop, tablet, and phone.',
+                    ]],
+                    ['title' => 'What I learned', 'body' => [
+                        'Changing visual direction mid-project is fine as long as the reason is clear. A tidy design system makes that change quick to apply across every page.',
+                    ]],
+                ],
             ],
         ],
         'nursima' => [

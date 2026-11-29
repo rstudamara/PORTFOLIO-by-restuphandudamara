@@ -51,7 +51,7 @@ return [
                 'short' => 'Platform reward sampah',
                 'summary' => 'Platform reward pemilahan sampah | Team Lead & UI/UX Designer',
                 'meta' => '2025',
-                'award' => 'Juara 2 | Technoversary Web Design Competition 2025',
+                'award' => 'Juara 2 | Techno Versary Web Design Competition 2025',
                 'award_short' => 'Juara 2',
             ],
             'myskill' => [
@@ -63,7 +63,7 @@ return [
             'jejak' => [
                 'short' => 'Website wisata berkelanjutan',
                 'summary' => 'Website destinasi wisata ramah lingkungan | Didesain dan dibangun dengan bantuan Claude',
-                'meta' => 'TECHNOVERSARY Vol. II | 2026',
+                'meta' => 'Techno Versary Vol. II | 2026',
             ],
             'nursima' => [
                 'short' => 'Sistem POS & persediaan',
@@ -171,7 +171,7 @@ return [
                 'headline' => 'Memimpin tim kecil dari konsep sampai juara dalam satu bulan',
                 'sections' => [
                     ['title' => 'Konteks', 'body' => [
-                        'ECOVEST adalah konsep platform digital yang mengajak masyarakat memilah sampah dari rumah. Setiap sampah yang dipilah menghasilkan poin yang bisa dicairkan langsung ke rekening bank. Kami membuatnya untuk Technoversary Web Design Competition 2025.',
+                        'ECOVEST adalah konsep platform digital yang mengajak masyarakat memilah sampah dari rumah. Setiap sampah yang dipilah menghasilkan poin yang bisa dicairkan langsung ke rekening bank. Kami membuatnya untuk Techno Versary Web Design Competition 2025.',
                         'Tantangannya: isu lingkungan sering terasa berat, jadi kami perlu membuatnya terasa ringan dan relevan untuk pengguna sehari-hari, bukan hanya untuk orang yang sudah peduli lingkungan.',
                     ]],
                     ['title' => 'Peran saya sebagai Team Lead', 'body' => [
@@ -184,7 +184,7 @@ return [
                         'Menyelesaikan desain final di Figma.',
                     ]],
                     ['title' => 'Hasil', 'body' => [
-                        'ECOVEST meraih Juara 2 Technoversary Web Design Competition 2025. Dari proyek ini saya belajar soal kepemimpinan, kolaborasi lintas peran, pengambilan keputusan desain, dan menyelesaikan proyek dalam waktu singkat.',
+                        'ECOVEST meraih Juara 2 Techno Versary Web Design Competition 2025. Dari proyek ini saya belajar soal kepemimpinan, kolaborasi lintas peran, pengambilan keputusan desain, dan menyelesaikan proyek dalam waktu singkat.',
                     ]],
                 ],
             ],
@@ -220,11 +220,41 @@ return [
         ],
         'jejak' => [
             'role' => 'UI/UX Design & Development',
-            'timeline' => '2026',
-            'tools' => 'React, Vite | dengan bantuan Claude',
-            'highlights' => [
-                'Design system: Poppins, putih, hitam, dan hijau',
-                'Dibangun dengan React dan Vite, kode sebagian dengan bantuan Claude',
+            'timeline' => 'Okt 2026',
+            'team' => 'Dikerjakan sendiri (tim lomba terdaftar 2 orang)',
+            'tools' => 'Figma, React + Vite | dengan bantuan Claude',
+            'case' => [
+                'headline' => 'Website destinasi alam yang mengajak berwisata dengan bertanggung jawab',
+                'sections' => [
+                    ['title' => 'Konteks', 'body' => [
+                        'Tema lomba adalah lingkungan, dengan konsep website traveling dan destinasi. Kami membuat JEJAK, website destinasi alam Indonesia yang tidak hanya memperkenalkan tempat wisata, tapi juga mengajak pengunjung menjaga alam dan menghargai masyarakat lokal.',
+                        'Nilai utamanya: Discover Nature · Preserve Stories · Travel Responsibly.',
+                    ]],
+                    ['title' => 'Yang saya kerjakan', 'steps' => [
+                        ['lead' => 'Arah visual', 'text' => 'Menentukan positioning "Luxury Nature Editorial": tenang, banyak ruang, foto alam sebagai pusat perhatian.'],
+                        ['lead' => 'Design system di Figma', 'text' => 'Halaman Design System, Style Guide, dan Wireframe dalam satu file. Token warna, tipografi, dan spasi kemudian dipakai langsung di kode sebagai CSS variables.'],
+                        ['lead' => 'Struktur dan halaman', 'text' => 'Home, About, daftar dan detail destinasi (6 destinasi), jurnal, galeri, kontak, kredit foto, dan halaman 404.'],
+                        ['lead' => 'Pembangunan', 'text' => 'React + Vite tanpa library UI atau template berbayar. Semua komponen dibuat sendiri, dengan bantuan Claude.'],
+                    ]],
+                    ['title' => 'Keputusan desain', 'points' => [
+                        ['lead' => 'Mengganti font dan palet di tengah jalan', 'text' => 'Awalnya saya memakai Kaisei Tokumin + Plus Jakarta Sans dan palet hangat (ivory, terracotta). Lalu saya pindah ke Poppins saja dan palet putih, hitam, dan satu hijau hutan (#2F5D46), supaya lebih bersih dan langsung terasa bertema alam.'],
+                        ['lead' => 'Hanya 2 sampai 3 warna', 'text' => 'Putih dan hitam wajib, hijau jadi satu-satunya aksen. Foto alam yang memberi warna.'],
+                        ['lead' => 'Angka harus bersumber', 'text' => 'Data lingkungan di website (kawasan konservasi laut, desa wisata, kondisi terumbu karang) diambil dari sumber resmi dan dicantumkan. Tidak ada statistik karangan.'],
+                        ['lead' => 'Bisa dipakai semua orang', 'text' => 'Dua bahasa (EN dan ID), kontras sesuai WCAG AA, skip link, focus state, teks alternatif dua bahasa, dan dukungan reduced motion.'],
+                        ['lead' => 'Foto berlisensi', 'text' => 'Semua foto dari Unsplash dan Wikimedia Commons, dengan halaman kredit untuk yang mewajibkan atribusi.'],
+                    ]],
+                    ['title' => 'Fitur yang menonjol', 'list' => [
+                        'Carousel cerita 3D yang berputar pelan, bisa diseret, dan berhenti saat disentuh.',
+                        'Panduan berkunjung dengan bijak di setiap destinasi.',
+                        'Formulir kontak yang benar-benar mengirim email.',
+                    ]],
+                    ['title' => 'Hasil', 'body' => [
+                        'Website live dan berjalan di desktop, tablet, dan HP.',
+                    ]],
+                    ['title' => 'Yang saya pelajari', 'body' => [
+                        'Mengganti arah visual di tengah proyek itu wajar, asalkan alasannya jelas. Design system yang rapi membuat perubahan itu cepat diterapkan ke seluruh halaman.',
+                    ]],
+                ],
             ],
         ],
         'nursima' => [
