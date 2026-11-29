@@ -12,7 +12,8 @@ class ProjectPageTest extends TestCase
 
         foreach (config('projects') as $slug => $project) {
             $home->assertSee(route('projects.show', $slug), false);
-            $this->get("/projects/$slug")->assertOk()->assertSee($project['name']);
+            $this->get("/projects/$slug")->assertOk()->assertSee($project['name'])
+                ->assertSee('id="screens-title"', false); // every project has a screens section, even if it's still "in progress"
         }
     }
 

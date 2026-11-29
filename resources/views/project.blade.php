@@ -96,46 +96,27 @@
                 </div>
             @endforeach
         </section>
-        @else
-        {{-- No case study yet --}}
-        <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12" data-reveal>
-            <div class="lg:col-span-12">
-                @if (! empty($info['overview']))
-                    <div class="flex flex-col gap-4 max-w-[760px]">
-                        <h2 class="text-2xl sm:text-3xl md:text-[32px] font-medium text-black tracking-tight">{{ __('site.project.overview') }}</h2>
-                        <p class="text-base md:text-lg leading-relaxed text-[#141414]">{{ $info['overview'] }}</p>
-                    </div>
-                @else
-                    <div class="flex flex-col items-center gap-6 py-14 md:py-20 px-6 text-center rounded-2xl bg-[#F5F5F5]">
-                        <img src="{{ asset('assets/images/logo/raxiem-lockup.svg') }}" alt="Raxiem" width="96" height="24" class="h-6 w-auto">
-                        <h2 class="text-2xl sm:text-3xl md:text-[32px] font-medium text-black tracking-tight max-w-[560px]">
-                            {{ __('site.project.soon_title') }}
-                        </h2>
-                        <p class="text-base text-[#737373] leading-relaxed max-w-[480px]">
-                            {{ __('site.project.soon_body') }}
-                        </p>
-                        <a href="{{ route('home') }}#selected-work"
-                           class="px-5 py-2.5 bg-[#141414] text-white text-sm font-medium rounded-[8px] hover:bg-[#2a2a2a] transition-colors duration-200">
-                            {{ __('site.project.soon_cta') }}
-                        </a>
-                    </div>
-                @endif
-            </div>
-            <div class="lg:col-span-5">
-                <h2 class="text-2xl sm:text-3xl md:text-[32px] font-medium text-black tracking-tight">{{ __('site.project.highlights') }}</h2>
-            </div>
-            <div class="lg:col-span-7">
-                <ul class="flex flex-col">
-                    @foreach ($info['highlights'] as $item)
-                        <li class="py-2 text-base md:text-lg text-[#141414] leading-relaxed">{{ $item }}</li>
-                    @endforeach
-                </ul>
-            </div>
-        </section>
         @endif
 
-        {{-- Screen previews --}}
-        @if ($project['screens'])
+        {{-- Screen previews; projects without visuals yet get the Behance-style "in progress" block --}}
+        @if (! $project['screens'])
+        <section class="flex flex-col gap-6" aria-labelledby="screens-title" data-reveal>
+            <h2 id="screens-title" class="text-2xl sm:text-3xl md:text-[32px] font-medium text-black tracking-tight">{{ __('site.project.screens') }}</h2>
+            <div class="flex flex-col items-center gap-6 py-14 md:py-20 px-6 text-center rounded-2xl bg-[#F5F5F5]">
+                <img src="{{ asset('assets/images/logo/raxiem-lockup.svg') }}" alt="Raxiem" width="96" height="24" class="h-6 w-auto">
+                <p class="text-xl sm:text-2xl md:text-[28px] font-medium text-black tracking-tight max-w-[560px]">
+                    {{ __('site.project.soon_title') }}
+                </p>
+                <p class="text-base text-[#737373] leading-relaxed max-w-[480px]">
+                    {{ __('site.project.soon_body') }}
+                </p>
+                <a href="{{ route('home') }}#selected-work"
+                   class="px-5 py-2.5 bg-[#141414] text-white text-sm font-medium rounded-[8px] hover:bg-[#2a2a2a] transition-colors duration-200">
+                    {{ __('site.project.soon_cta') }}
+                </a>
+            </div>
+        </section>
+        @else
         <section class="flex flex-col gap-10 md:gap-14" aria-labelledby="screens-title">
             @php
                 $single = count($project['screens']) === 1;
