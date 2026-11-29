@@ -6,18 +6,14 @@ Route::get('/', function () {
     return view('welcome');
 })->name('home');
 
-Route::get('/about', function () {
-    return view('pages.about');
-})->name('about');
+Route::get('/projects/{slug}', function (string $slug) {
+    return view('project', ['slug' => $slug, 'project' => config("projects.$slug")]);
+})->whereIn('slug', array_keys(config('projects')))->name('projects.show');
 
-Route::get('/projects/nara', function () {
-    return 'Nara Project';
-})->name('projects.nara');
+// temporary page until the Behance profile is live
+Route::view('/behance', 'behance')->name('behance');
 
-Route::get('/projects/ecovest', function () {
-    return 'ECOVEST Project';
-})->name('projects.ecovest');
-
-Route::get('/projects/myskill', function () {
-    return 'MySkill Project';
-})->name('projects.myskill');
+Route::get('/lang/{locale}', function (string $locale) {
+    return redirect()->back(fallback: route('home'))
+        ->withCookie(cookie()->forever('locale', $locale));
+})->whereIn('locale', App\Http\Middleware\SetLocale::LOCALES)->name('lang');

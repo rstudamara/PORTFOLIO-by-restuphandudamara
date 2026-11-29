@@ -1,177 +1,42 @@
-{{-- resources/views/sections/selected-work.blade.php --}}
-<section id="selected-work" class="w-full max-w-[1161px] mx-auto px-4 py-12 font-sans scroll-mt-20">
-    
-    <!-- Title -->
-    <h2 class="text-black text-3xl md:text-[32px] font-medium leading-none tracking-tight mb-8 work-reveal-title">
-        Selected Work
+{{-- Selected work, data in config/projects.php --}}
+<section id="selected-work" class="container-page py-12 md:py-16 scroll-mt-16">
+    <h2 class="text-2xl sm:text-3xl md:text-[32px] font-medium text-black tracking-tight mb-8 md:mb-10" data-reveal>
+        {{ __('site.work.title') }}
     </h2>
 
-    <!-- Grid Layout -->
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        
-        <!-- Card: NARA -->
-        <a href="{{ Route::has('projects.nara') ? route('projects.nara') : '#' }}" 
-           class="group relative w-full h-[500px] lg:h-[774px] overflow-hidden rounded-xl block work-reveal-card work-delay-1">
-            <!-- Image -->
-            <img 
-                src="{{ asset('assets/images/projects/ecovest.jpg') }}" 
-                alt="NARA Project" 
-                loading="eager"
-                fetchpriority="high"
-                decoding="sync"
-                class="w-full h-full object-cover rounded-xl scale-100 transition-transform duration-700 ease-out group-hover:scale-[1.05] will-change-transform"
-            />
-            
-            <!-- Overlay -->
-            <div class="absolute inset-0 bg-black/40 group-hover:bg-black/60 transition-colors duration-500 rounded-xl"></div>
-            
-            <!-- Content -->
-            <div class="absolute bottom-0 left-0 p-6 text-white z-10">
-                <h3 class="text-xl font-bold tracking-wide">NARA</h3>
-                <p class="text-xs text-gray-200 mt-1 opacity-90">Featured Case Study</p>
-            </div>
-        </a>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4 sm:gap-6">
+        @foreach (config('projects') as $slug => $project)
+            @php $text = __("site.work.projects.$slug"); @endphp
+            <a href="{{ route('projects.show', $slug) }}"
+               class="group relative block overflow-hidden rounded-2xl bg-[#F5F5F5] h-[360px] sm:h-[400px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#141414] {{ $project['bento'] }} {{ $project['media'] }}"
+               data-reveal
+               style="--reveal-delay: {{ ($loop->index % 3) * 100 }}ms;">
 
-        <!-- Right Stack -->
-        <div class="flex flex-col gap-6 h-full">
-            
-            <!-- Card: ECOVEST -->
-            <a href="{{ Route::has('projects.ecovest') ? route('projects.ecovest') : '#' }}" 
-               class="group relative w-full h-[240px] lg:h-[375px] overflow-hidden rounded-xl block work-reveal-card work-delay-2">
-                <!-- Image -->
-                <img 
-                    src="{{ asset('assets/images/projects/ecovest.jpg') }}" 
-                    alt="ECOVEST Project" 
-                    loading="eager"
-                    fetchpriority="high"
-                    decoding="sync"
-                    class="w-full h-full object-cover rounded-xl scale-100 transition-transform duration-700 ease-out group-hover:scale-[1.05] will-change-transform"
-                />
-                
-                <!-- Overlay -->
-                <div class="absolute inset-0 bg-black/40 group-hover:bg-black/60 transition-colors duration-500 rounded-xl"></div>
-                
-                <!-- Content -->
-                <div class="absolute bottom-0 left-0 p-6 text-white z-10">
-                    <h3 class="text-xl font-bold tracking-wide">ECOVEST</h3>
-                    <p class="text-xs text-gray-200 mt-1 opacity-90">Sustainability Platform</p>
+                @if ($project['image'])
+                    <img
+                        src="{{ asset($project['image']) }}"
+                        alt="{{ $project['name'] }}"
+                        loading="lazy"
+                        decoding="async"
+                        class="absolute inset-0 w-full h-full object-cover {{ $project['position'] ?? 'object-center' }} transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.03]"
+                    />
+                @endif
+
+                {{-- keeps the text readable on light images --}}
+                <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/70 via-black/25 to-transparent pointer-events-none"></div>
+
+                <span class="absolute top-4 right-4 rounded-full border border-white/80 bg-black/40 px-3 py-1 text-xs font-medium text-white transition-colors duration-300 group-hover:bg-white group-hover:text-[#141414]">
+                    {{ __('site.work.view') }}
+                </span>
+
+                <div class="absolute inset-x-0 bottom-0 p-5 sm:p-6 flex flex-col gap-1 text-white">
+                    @isset($text['award'])
+                        <p class="text-xs font-normal text-white/80">{{ $text['award_short'] ?? $text['award'] }}</p>
+                    @endisset
+                    <h3 class="text-lg md:text-xl font-medium tracking-tight">{{ $project['name'] }}</h3>
+                    <p class="text-sm font-normal text-white/80 leading-snug line-clamp-2 max-w-[260px]">{{ $text['short'] }}</p>
                 </div>
             </a>
-
-            <!-- Card: MySkill -->
-            <a href="{{ Route::has('projects.myskill') ? route('projects.myskill') : '#' }}" 
-               class="group relative w-full h-[240px] lg:h-[375px] overflow-hidden rounded-xl block work-reveal-card work-myskill">
-                <!-- Image -->
-                <img 
-                    src="{{ asset('assets/images/projects/myskill.png') }}" 
-                    alt="MySkill Project" 
-                    loading="eager"
-                    fetchpriority="high"
-                    decoding="sync"
-                    class="w-full h-full object-cover rounded-xl scale-100 transition-transform duration-700 ease-out group-hover:scale-[1.05] will-change-transform"
-                />
-                
-                <!-- Overlay -->
-                <div class="absolute inset-0 bg-black/40 group-hover:bg-black/60 transition-colors duration-500 rounded-xl"></div>
-                
-                <!-- Content -->
-                <div class="absolute bottom-0 left-0 p-6 text-white z-10">
-                    <h3 class="text-xl font-bold tracking-wide">MySkill</h3>
-                    <p class="text-xs text-gray-200 mt-1 opacity-90">EdTech Platform</p>
-                </div>
-            </a>
-
-        </div>
-
+        @endforeach
     </div>
 </section>
-
-{{-- Reveal & Motion Styles --}}
-<style>
-    .work-reveal-title {
-        opacity: 0;
-        transform: translateX(-35px);
-        transition: opacity 1200ms cubic-bezier(0.16, 1, 0.3, 1), 
-                    transform 1200ms cubic-bezier(0.16, 1, 0.3, 1);
-        will-change: opacity, transform;
-    }
-
-    .work-reveal-card {
-        opacity: 0;
-        transform: translateY(40px);
-        transition: opacity 1200ms cubic-bezier(0.16, 1, 0.3, 1), 
-                    transform 1200ms cubic-bezier(0.16, 1, 0.3, 1);
-        will-change: opacity, transform;
-    }
-
-    .work-reveal-title.is-visible,
-    .work-reveal-card.is-visible {
-        opacity: 1;
-        transform: translate(0, 0);
-    }
-
-    .work-delay-1 { transition-delay: 0ms; }
-    .work-delay-2 { transition-delay: 150ms; }
-    .work-myskill { transition-delay: 90ms; }
-
-    @media (prefers-reduced-motion: reduce) {
-        .work-reveal-title,
-        .work-reveal-card {
-            opacity: 1 !important;
-            transform: none !important;
-            transition: none !important;
-        }
-
-        .group:hover img {
-            transform: none !important;
-        }
-    }
-</style>
-
-{{-- Intersection Observer --}}
-<script>
-    document.addEventListener('DOMContentLoaded', () => {
-        const titleEl = document.querySelector('#selected-work .work-reveal-title');
-        const topCards = document.querySelectorAll('#selected-work .work-delay-1, #selected-work .work-delay-2');
-        const myskillCard = document.querySelector('#selected-work .work-myskill');
-
-        if (titleEl) {
-            const titleObserver = new IntersectionObserver((entries, obs) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('is-visible');
-                        obs.unobserve(entry.target);
-                    }
-                });
-            }, { rootMargin: '0px 0px -10% 0px', threshold: 0.1 });
-            
-            titleObserver.observe(titleEl);
-        }
-
-        if (topCards.length > 0) {
-            const topObserver = new IntersectionObserver((entries, obs) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        topCards.forEach(card => card.classList.add('is-visible'));
-                        obs.unobserve(entry.target);
-                    }
-                });
-            }, { rootMargin: '0px 0px -10% 0px', threshold: 0.1 });
-
-            topObserver.observe(topCards[0]);
-        }
-
-        if (myskillCard) {
-            const myskillObserver = new IntersectionObserver((entries, obs) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('is-visible');
-                        obs.unobserve(entry.target);
-                    }
-                });
-            }, { rootMargin: '0px 0px 0px 0px', threshold: 0.05 });
-
-            myskillObserver.observe(myskillCard);
-        }
-    });
-</script>
