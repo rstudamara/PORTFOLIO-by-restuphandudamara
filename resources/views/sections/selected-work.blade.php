@@ -4,13 +4,16 @@
         {{ __('site.work.title') }}
     </h2>
 
+    @php
+        // desktop only: stagger left to right within each bento row (2 cards, then 3)
+        $stagger = ['', 'lg:[--reveal-delay:120ms]', '', 'lg:[--reveal-delay:120ms]', 'lg:[--reveal-delay:240ms]'];
+    @endphp
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4 sm:gap-6">
         @foreach (config('projects') as $slug => $project)
             @php $text = __("site.work.projects.$slug"); @endphp
             <a href="{{ route('projects.show', $slug) }}"
-               class="group relative block overflow-hidden rounded-2xl bg-[#F5F5F5] h-[360px] sm:h-[400px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#141414] {{ $project['bento'] }} {{ $project['media'] }}"
-               data-reveal
-               style="--reveal-delay: {{ ($loop->index % 3) * 100 }}ms;">
+               class="group relative block overflow-hidden rounded-2xl bg-[#F5F5F5] h-[360px] sm:h-[400px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#141414] {{ $project['bento'] }} {{ $project['media'] }} {{ $stagger[$loop->index] ?? '' }}"
+               data-reveal>
 
                 @if ($project['image'])
                     <img
@@ -18,7 +21,7 @@
                         alt="{{ $project['name'] }}"
                         loading="lazy"
                         decoding="async"
-                        class="absolute inset-0 w-full h-full object-cover {{ $project['position'] ?? 'object-center' }} transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.03]"
+                        class="absolute inset-0 w-full h-full object-cover {{ $project['position'] ?? 'object-center' }} reveal-zoom motion-safe:group-hover:scale-[1.03]"
                     />
                 @endif
 

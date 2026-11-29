@@ -34,7 +34,20 @@ body {
     transform: none;
 }
 
+/* card images settle in as the card reveals; hover zoom uses `scale`, so the two don't fight */
+.reveal-zoom {
+    transition: transform 1400ms var(--ease-reveal) var(--reveal-delay, 0ms), scale 700ms ease-out;
+}
+
+.js [data-reveal]:not(.is-visible) .reveal-zoom {
+    transform: scale(1.08);
+}
+
 @media (prefers-reduced-motion: reduce) {
+    .js [data-reveal]:not(.is-visible) .reveal-zoom {
+        transform: none;
+    }
+
     .js [data-reveal] {
         opacity: 1;
         transform: none;
