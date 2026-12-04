@@ -102,7 +102,8 @@
         @if (! $project['screens'])
         <section class="flex flex-col gap-6" aria-labelledby="screens-title" data-reveal>
             <h2 id="screens-title" class="text-2xl sm:text-3xl md:text-[32px] font-medium text-black tracking-tight">{{ __('site.project.screens') }}</h2>
-            <div class="flex flex-col items-center gap-6 py-14 md:py-20 px-6 text-center rounded-2xl bg-[#F5F5F5]">
+            <div class="relative overflow-hidden flex flex-col items-center gap-6 py-14 md:py-20 px-6 text-center rounded-2xl bg-[#F5F5F5] [&>*:not([aria-hidden])]:relative">
+                @include('partials.visual-pending', ['dark' => false])
                 <img src="{{ asset('assets/images/logo/raxiem-lockup.svg') }}" alt="Raxiem" width="96" height="24" class="h-6 w-auto">
                 <p class="text-xl sm:text-2xl md:text-[28px] font-medium text-black tracking-tight max-w-[560px]">
                     {{ __('site.project.soon_title') }}

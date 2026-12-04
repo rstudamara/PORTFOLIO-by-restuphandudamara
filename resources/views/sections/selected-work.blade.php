@@ -23,6 +23,9 @@
                         decoding="async"
                         class="absolute inset-0 w-full h-full object-cover {{ $project['position'] ?? 'object-center' }} reveal-zoom motion-safe:group-hover:scale-[1.03]"
                     />
+                @else
+                    @include('partials.visual-pending', ['dark' => true])
+                    <span class="absolute left-1/2 top-[64%] -translate-x-1/2 whitespace-nowrap rounded-full bg-white/10 px-3 py-1 text-xs text-white/80">{{ __('site.project.soon_title') }}</span>
                 @endif
 
                 {{-- keeps the text readable on light images --}}
