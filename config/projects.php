@@ -31,8 +31,7 @@ return [
     ],
     'nursima' => [
         'name' => 'Nursima Electric',
-        'image' => 'assets/images/projects/nursima-dashboard.webp',
-        'position' => 'object-left-top',
+        'image' => 'assets/images/projects/nursima.webp',
         'live_url' => null,
         'bento' => 'lg:col-span-2',
         'media' => 'lg:h-[440px]',
