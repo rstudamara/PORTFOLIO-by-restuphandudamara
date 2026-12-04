@@ -39,7 +39,7 @@
             @endforeach
         </dl>
 
-        @if ($project['image'] && ! $project['screens'])
+        @if ($project['image'] && ! $project['live_url']) {{-- live site already plays the cover role --}}
             <img src="{{ asset($project['image']) }}" alt="{{ $project['name'] }} | {{ $card['summary'] }}"
                  class="w-full aspect-[16/9] object-cover {{ $project['position'] ?? 'object-center' }} rounded-xl bg-[#F5F5F5]"
                  fetchpriority="high" data-reveal>

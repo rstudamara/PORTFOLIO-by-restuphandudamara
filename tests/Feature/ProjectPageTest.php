@@ -27,6 +27,12 @@ class ProjectPageTest extends TestCase
             ->assertSee('href="' . route('projects.show', $second) . '" rel="next"', false);
     }
 
+    public function test_cover_shows_unless_the_live_site_is_embedded(): void
+    {
+        $this->get('/projects/nursima')->assertSee(asset(config('projects.nursima.image')), false);
+        $this->get('/projects/jejak')->assertDontSee(asset(config('projects.jejak.image')), false);
+    }
+
     public function test_live_screen_embeds_the_live_site(): void
     {
         $this->get('/projects/jejak')
